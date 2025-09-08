@@ -1,0 +1,16 @@
+{
+    email your@email.com
+    auto_https on
+}
+
+yourdomain.com {
+    encode gzip
+
+    # Frontend
+    reverse_proxy frontend:3000
+
+    # Backend API
+    handle_path /api/* {
+        reverse_proxy backend:4000
+    }
+}
